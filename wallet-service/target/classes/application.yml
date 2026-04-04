@@ -1,0 +1,26 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: wallet-service
+  
+  # MySQL Connection
+  datasource:
+    url: jdbc:mysql://localhost:3308/wallet_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: rootpassword
+
+  # Kafka Connection (The Consumer)
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: wallet-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
