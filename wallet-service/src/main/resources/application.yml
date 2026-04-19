@@ -24,3 +24,17 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+resilience4j:
+  ratelimiter:
+    instances:
+      walletTransfer:
+        limit-for-period: 3        # Allow 3 requests...
+        limit-refresh-period: 5s   # ...every 5 seconds
+        timeout-duration: 0s       # Fail immediately if limit is hit
+  circuitbreaker:
+    instances:
+      walletTransfer:
+        sliding-window-size: 5     # Look at the last 5 calls
+        failure-rate-threshold: 50 # If 50% fail, open the circuit
+        wait-duration-in-open-state: 10s # Wait 10s before trying again

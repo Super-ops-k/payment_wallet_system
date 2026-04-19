@@ -1,6 +1,6 @@
 # 💳 Distributed Payment Wallet System
 
-A production-grade, event-driven microservices ecosystem built to handle secure financial transactions, peer-to-peer transfers, and asynchronous data processing. This project demonstrates Cloud-Native patterns, distributed system integrity, and container orchestration.
+A production-grade, event-driven microservices ecosystem built to handle secure financial transactions, peer-to-peer transfers, and asynchronous data processing. This project demonstrates Cloud-Native patterns, distributed system integrity, API fault tolerance, and container orchestration.
 
 ---
 
@@ -16,6 +16,9 @@ This system utilizes a **Database-per-Service** pattern (via isolated schemas) a
 
 ## 🚀 Key SDE-2 Engineering Features
 
+- **API Resilience & Fault Tolerance:** Integrated **Resilience4j** to protect downstream services.
+  - **Rate Limiting:** Protects the `/transfer` endpoint from transactional spam and DDoS attacks by enforcing strict request windows (returns `HTTP 429 Too Many Requests`).
+  - **Circuit Breaking:** Prevents cascading failures by opening the circuit during database or Kafka broker outages, enabling graceful degradation (returns `HTTP 503 Service Unavailable`).
 - **Event-Driven Consistency:** Utilizes **Apache Kafka** to decouple the User and Wallet services. If the Wallet service is down, the User service continues to function, and the Wallet service processes the backlog upon recovery.
 - **Concurrency Management:** Implements **Pessimistic Locking** (`SELECT FOR UPDATE`) on wallet rows to guarantee ACID compliance and prevent race conditions during simultaneous credit/debit operations.
 - **Idempotent Transactions:** Transaction endpoints implement idempotency logic to safely handle network retries, ensuring users are never double-charged for a single intent.
@@ -41,6 +44,7 @@ Once the system is running, access the ecosystem via these local endpoints:
 ## 🛠 Tech Stack
 
 - **Backend:** Java 17, Spring Boot 3.x, Spring Web, Spring Data JPA
+- **Fault Tolerance:** Resilience4j (RateLimiter, CircuitBreaker)
 - **Message Broker:** Apache Kafka & Zookeeper
 - **Database:** MySQL 8.0 (HikariCP Connection Pooling)
 - **Infrastructure:** Docker, Docker Compose
