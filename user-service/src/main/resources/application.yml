@@ -20,6 +20,7 @@ spring:
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
   jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true

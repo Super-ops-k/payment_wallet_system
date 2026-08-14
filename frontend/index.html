@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-brand">
+      <p class="eyebrow">Distributed payments</p>
+      <h1>Money that moves as fast as you do.</h1>
+      <p class="lede">A secure wallet for peer-to-peer transfers, instant top-ups, and a live ledger of every rupee.</p>
+      <ul class="brand-points">
+        <li>Event-driven wallet creation</li>
+        <li>Idempotent transfers</li>
+        <li>Locked balances, no double spend</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Sign in</button>
+        <button class="tab" data-tab="register">Create account</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>
+          Username
+          <input name="username" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn primary">Enter wallet</button>
+      </form>
+
+      <form id="register-form" class="form" hidden>
+        <label>
+          Full name
+          <input name="fullName" autocomplete="name" required />
+        </label>
+        <label>
+          Username
+          <input name="username" autocomplete="username" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button type="submit" class="btn primary">Open my wallet</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <div class="logo">Pulse<span>Wallet</span></div>
+      <div class="user-chip">
+        <span id="user-initials">U</span>
+        <div>
+          <strong id="user-name">—</strong>
+          <small id="user-meta">—</small>
+        </div>
+        <button id="logout-btn" class="btn ghost">Sign out</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <article class="balance-card">
+        <p class="eyebrow">Available balance</p>
+        <h2 id="balance">₹0.00</h2>
+        <p class="muted" id="wallet-meta">Wallet initializing…</p>
+        <div class="balance-actions">
+          <button class="btn primary" data-open="add">Add money</button>
+          <button class="btn" data-open="send">Send</button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Add money</h3>
+        <form id="add-form" class="form compact">
+          <label>
+            Amount (₹)
+            <input name="amount" type="number" min="1" step="0.01" required />
+          </label>
+          <button type="submit" class="btn primary">Top up</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h3>Send money</h3>
+        <form id="transfer-form" class="form compact">
+          <label>
+            Receiver user ID
+            <input name="receiverId" type="number" min="1" required />
+          </label>
+          <label>
+            Amount (₹)
+            <input name="amount" type="number" min="1" step="0.01" required />
+          </label>
+          <button type="submit" class="btn primary">Transfer</button>
+        </form>
+      </article>
+
+      <article class="panel history">
+        <div class="panel-head">
+          <h3>Transaction history</h3>
+          <button id="refresh-btn" class="btn ghost">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>From / To</th>
+                <th>Status</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr><td colspan="5" class="empty">No activity yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prev-page" class="btn ghost" disabled>Previous</button>
+          <span id="page-label">Page 1</span>
+          <button id="next-page" class="btn ghost" disabled>Next</button>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

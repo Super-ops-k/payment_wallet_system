@@ -25,6 +25,12 @@ public class WalletServiceImpl implements WalletService {
     private TransactionRepository transactionRepository;
 
     @Override
+    public Wallet getWallet(Long userId) {
+        return walletRepository.findByUserId(userId)
+                .orElseThrow(() -> new WalletException("Wallet not found for ID: " + userId));
+    }
+
+    @Override
     @Transactional
     public Wallet addMoney(Long userId, BigDecimal amount) {
         log.info("Attempting to add ₹{} to User ID: {}", amount, userId);

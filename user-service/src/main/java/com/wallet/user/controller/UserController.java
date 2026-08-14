@@ -22,7 +22,7 @@ public class UserController {
         return userService.registerUser(user);
     }
     @PostMapping("/login")
-public String login(@RequestBody LoginRequest loginRequest) {
-    return userService.loginUser(loginRequest.getUsername(), loginRequest.getPassword());
-}
+    public User login(@RequestBody LoginRequest loginRequest) {
+        return userService.loginUser(loginRequest.getUsername(), loginRequest.getPassword());
+    }
 }

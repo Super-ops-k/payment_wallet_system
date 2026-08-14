@@ -7,6 +7,8 @@ import org.springframework.data.domain.Page;
 import java.math.BigDecimal;
 
 public interface WalletService {
+    Wallet getWallet(Long userId);
+
     Wallet addMoney(Long userId, BigDecimal amount);
     
     // SDE-2: Accepts a DTO for scalability and idempotency

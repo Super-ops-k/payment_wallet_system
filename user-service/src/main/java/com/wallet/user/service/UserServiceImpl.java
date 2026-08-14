@@ -37,16 +37,14 @@ public class UserServiceImpl implements UserService {
         return savedUser;
     }
     @Override
-    public String loginUser(String username, String password) {
+    public User loginUser(String username, String password) {
         User user = userRepository.findByUsername(username)
             .orElseThrow(() -> new RuntimeException("User not found!"));
 
-        // This is the magic line that compares plain text to the hash
         if (passwordEncoder.matches(password, user.getPassword())) {
-            return "Login Successful!"; 
-        } else {
-            throw new RuntimeException("Invalid credentials!");
+            return user;
         }
+        throw new RuntimeException("Invalid credentials!");
     }
     @Override
 public void deleteUser(Long userId) {

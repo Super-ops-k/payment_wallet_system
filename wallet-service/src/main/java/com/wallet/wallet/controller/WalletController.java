@@ -24,6 +24,11 @@ public class WalletController {
     @Autowired
     private WalletService walletService;
 
+    @GetMapping("/{userId}")
+    public Wallet getWallet(@PathVariable Long userId) {
+        return walletService.getWallet(userId);
+    }
+
     @PostMapping("/add-money")
     public Wallet addMoney(@Valid @RequestBody WalletRequest request) {
         return walletService.addMoney(request.getUserId(), request.getAmount());
